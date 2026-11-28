@@ -1,4 +1,4 @@
-# miner_flow
+# MINER Algo
 
 Minimal implementation of **MINER: Modeling Inter- and Intra-Person Variance for
 Reidentification** (Nir, Strugo, Shamir; WACV 2027) for **PRCC, LTCC and Celeb-Light**.
