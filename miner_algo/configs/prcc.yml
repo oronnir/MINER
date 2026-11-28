@@ -1,0 +1,10 @@
+# PRCC from raw EVA-CLIP (paper method: softmax negatives, pretrained EVA-CLIP).
+# Only the values that differ from the MinerConfig defaults.
+#   python examples/finetune.py --dataset prcc --root <prcc> --model eva_clip:build --config configs/prcc.yml
+epochs: 30
+warmup_epochs: 5
+tau: 0.07
+budget: 170
+refresh_epochs: 5
+neg_temperature: 0.01
+crop_prob: 0.0            # random crop costs ~3.5 points on PRCC; flip and erase stay on

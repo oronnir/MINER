@@ -1,0 +1,5 @@
+# Celeb-Light from raw EVA-CLIP: the dataset preset and defaults, with the loss and
+# negative-sampling temperatures of configs/prcc.yml.
+#   python examples/finetune.py --dataset celeb_light --root <celeb> --model eva_clip:build --config configs/celeb_light.yml
+tau: 0.07
+neg_temperature: 0.01

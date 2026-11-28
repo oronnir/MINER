@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "miner-flow"
+version = "0.1.0"
+description = "MINER: Modeling Inter- and Intra-Person Variance for Reidentification"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Oron Nir" },
+  { name = "Eliyahu Strugo" },
+  { name = "Ariel Shamir" },
+]
+dependencies = [
+  "torch>=2.0",
+  "torchvision",
+  "numpy",
+  "Pillow",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+examples = ["timm", "pyyaml"]
+
+[tool.setuptools.packages.find]
+include = ["miner_flow*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

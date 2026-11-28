@@ -1,0 +1,9 @@
+miner_flow
+Copyright 2026 Oron Nir, Eliyahu Strugo, Ariel Shamir
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The re-identification evaluation routines (CMC / mAP with same-camera and
+same-clothes gallery filtering) follow the standard Market-1501 and
+clothes-changing ReID protocols and are adapted from Apache-2.0 licensed
+research code by the same authors.
