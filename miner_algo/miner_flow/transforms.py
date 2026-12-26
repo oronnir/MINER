@@ -1,4 +1,5 @@
-"""Default image transforms (224x224; ImageNet statistics unless the model declares its own)."""
+"""Default image transforms (224x224 unless ``size`` is given; ImageNet statistics unless the model
+declares its own)."""
 from __future__ import annotations
 
 import math
@@ -81,9 +82,11 @@ class SeededCompose:
 
 def default_transforms(mean: Sequence[float] = IMAGENET_MEAN, std: Sequence[float] = IMAGENET_STD,
                        crop_p: float = 0.5, flip_p: float = 0.5,
-                       erase_p: float = 0.5) -> Tuple[Callable, Callable]:
-    """Return ``(train_transform, eval_transform)``; each augmentation has its own probability."""
-    size = (224, 224)
+                       erase_p: float = 0.5,
+                       size: Tuple[int, int] = (224, 224)) -> Tuple[Callable, Callable]:
+    """Return ``(train_transform, eval_transform)`` at ``size`` = (height, width); each augmentation
+    has its own probability."""
+    size = tuple(size)
     train = SeededCompose([
         T.Resize(size), RandomCrop(crop_p), RandomFlip(flip_p),
         T.ToTensor(), T.Normalize(mean, std), RandomErasing(erase_p),

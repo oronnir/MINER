@@ -1,0 +1,12 @@
+# LTCC from raw EVA-CLIP at 448x224 (H x W): the dataset preset and defaults, with a higher lr,
+# 50 epochs, no random crop and stronger random erasing.
+# Only the values that differ from the MinerConfig defaults.
+#   python examples/finetune.py --dataset ltcc --root <ltcc> --model eva_clip:build_448 --config configs/ltcc.yml
+# CC rank-1 / mAP on official LTCC: 54.1 / 30.4 (cc split, 392 queries, epoch 38); 50.0 / 28.2 with the
+# default recipe at 224x224. L40S 48 GB: ~7 h, peak ~24 GB.
+image_size: [448, 224]
+lr: 1.0e-5
+epochs: 50
+warmup_epochs: 5
+crop_prob: 0.0
+erase_prob: 0.6

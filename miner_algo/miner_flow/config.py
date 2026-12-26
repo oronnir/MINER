@@ -44,6 +44,7 @@ class MinerConfig:
     warmup_lr: float = 7.8125e-7          # lr at the first warm-up epoch
     final_lr_ratio: float = 0.1           # cosine decays to final_lr_ratio * lr
     epoch_length: str = "images"          # steps per epoch: "images" = len(train) // (m * n), "pids" = #identities
+    image_size: Tuple[int, int] = (224, 224)  # (height, width) of train and eval images
     crop_prob: float = 0.5                # train augmentation probabilities; all 0 = no augmentation
     flip_prob: float = 0.5
     erase_prob: float = 0.5               # random erasing

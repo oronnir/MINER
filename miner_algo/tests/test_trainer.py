@@ -48,6 +48,26 @@ def test_fit_smoke_prcc_camera_role(prcc_root, tmp_path):
     assert {"rank1", "mAP", "rank1_ss", "mAP_ss"} <= set(hist[-1]["metrics"]["cc"])   # whole gallery + single-shot
 
 
+class SizeRecorder(Tiny):
+    def __init__(self):
+        super().__init__()
+        self.sizes = set()
+
+    def forward(self, x):
+        self.sizes.add(tuple(x.shape[2:]))
+        return super().forward(x)
+
+
+def test_fit_at_non_square_image_size(celeb_root, tmp_path):
+    ds = load_dataset("celeb_light", str(celeb_root))
+    model = SizeRecorder()
+    cfg = _cfg(tmp_path, epochs=1, image_size=[64, 32])          # a YAML list works too
+    hist = MinerTrainer(model, ds, cfg).fit()
+    assert [h["epoch"] for h in hist] == [0, 1]
+    assert model.sizes == {(64, 32)}                                # train, refresh and eval batches
+    assert json.loads((tmp_path / "run" / "config.json").read_text())["image_size"] == [64, 32]
+
+
 def test_fixed_composition_when_not_adaptive(celeb_root, tmp_path):
     ds = load_dataset("celeb_light", str(celeb_root))
     MinerTrainer(Tiny(), ds, _cfg(tmp_path, adaptive=False, epochs=1)).fit()
@@ -82,6 +102,8 @@ def test_transforms():
     train, test = default_transforms()
     img = Image.new("RGB", (40, 80), (120, 60, 30))
     assert train(img).shape == test(img).shape == (3, 224, 224)
+    train, test = default_transforms(size=(448, 224))
+    assert train(img).shape == test(img).shape == (3, 448, 224)
     assert RandomCrop(1.0)(img).size == img.size
     x = torch.zeros(3, 32, 32)
     assert (RandomErasing(1.0)(x) != 0).any() and (RandomErasing(0.0)(torch.zeros(3, 8, 8)) == 0).all()
@@ -91,6 +113,14 @@ def test_augmentation_probabilities():
     t = MinerTrainer(Tiny(), None, MinerConfig(device="cpu", erase_prob=0.0, crop_prob=0.25))
     crop, flip, erase = t.train_tf.transforms[1], t.train_tf.transforms[2], t.train_tf.transforms[-1]
     assert (crop.p, flip.p, erase.p) == (0.25, 0.5, 0.0)
+
+
+def test_image_size_config():
+    from PIL import Image
+    assert MinerConfig().image_size == (224, 224)
+    t = MinerTrainer(Tiny(), None, MinerConfig(device="cpu", image_size=[448, 224]))
+    img = Image.new("RGB", (40, 80), (120, 60, 30))
+    assert t.train_tf(img).shape == t.eval_tf(img).shape == (3, 448, 224)
 
 
 def test_augmentation_is_seeded():
