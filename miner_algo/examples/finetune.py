@@ -8,7 +8,7 @@
         --model eva_clip:build --config configs/prcc.yml --output runs/prcc
 
 ``--model`` is ``module:function``; the function returns an ``nn.Module`` mapping images
-``[B,3,224,224]`` to embeddings ``[B,D]`` (see the README for models that need camera ids).
+``[B,3,H,W]`` (``image_size``, 224x224 by default) to embeddings ``[B,D]`` (see the README for models that need camera ids).
 ``--config`` is a YAML file of ``MinerConfig`` fields applied on top of the dataset recipe
 (``--output`` / ``--device`` still win), so hyper-parameters change without code changes.
 """

@@ -1,0 +1,8 @@
+# LTCC from raw EVA-CLIP at 448x224 (H x W): the dataset preset and defaults, with a higher lr,
+# 50 epochs, no random crop and stronger random erasing.
+image_size: [448, 224]
+lr: 1.0e-5
+epochs: 50
+warmup_epochs: 5
+crop_prob: 0.0
+erase_prob: 0.6

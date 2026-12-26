@@ -90,7 +90,7 @@ Install the [PyTorch build matching your CUDA version](https://pytorch.org/get-s
 import torch
 from miner_flow import MinerConfig, MinerTrainer, load_dataset
 
-model = build_my_model()          # any nn.Module: images [B,3,224,224] -> embeddings [B,D]
+model = build_my_model()          # any nn.Module: images [B,3,H,W] -> embeddings [B,D] (H x W = image_size, 224x224 by default)
 model.load_state_dict(torch.load("pretrained.pt"))
 
 dataset = load_dataset("prcc", "/data/PRCC/prcc")                 # or "ltcc", "celeb_light"
@@ -139,7 +139,8 @@ Add a dataset by returning a `ReIDDataset` (training records, evaluation splits)
 
 `MinerConfig.paper(name, "differ" | "eva_clip")` swaps in the schedule listed in the paper text
 (controller every 20 steps with EMA 0.025, no warm-up, weight decay 0.01, 1 warm-up epoch; 20 epochs at lr 2e-7
-from a re-ID pretrained model, 30 epochs at lr 1e-6 from EVA-CLIP). Images are 224×224, normalised with the
+from a re-ID pretrained model, 30 epochs at lr 1e-6 from EVA-CLIP). Images are 224×224 by default
+(`image_size` = (height, width), e.g. `[448, 224]` in `configs/ltcc.yml` with `--model eva_clip:build_448`), normalised with the
 model's pretraining statistics when it declares them (timm `pretrained_cfg`), else ImageNet's
 (`default_transforms`: random crop, flip, random erasing, seeded per image).
 

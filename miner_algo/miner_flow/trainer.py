@@ -141,7 +141,8 @@ class MinerTrainer:
             Use it to pass camera labels or select an output of the model.
         train_transform, eval_transform: PIL -> tensor callables; defaults to
             :func:`miner_flow.transforms.default_transforms`, normalised with the model's
-            ``pretrained_cfg`` mean / std when it has one (timm models), else ImageNet's.
+            ``pretrained_cfg`` mean / std when it has one (timm models), else ImageNet's, at
+            ``config.image_size`` (the model must accept that input size).
     """
 
     def __init__(self, model: nn.Module, dataset: ReIDDataset, config: Optional[MinerConfig] = None,
@@ -154,7 +155,7 @@ class MinerTrainer:
                     if isinstance(getattr(m, "pretrained_cfg", None), dict)), {})
         d_train, d_eval = default_transforms(pre.get("mean", IMAGENET_MEAN), pre.get("std", IMAGENET_STD),
                                              crop_p=self.cfg.crop_prob, flip_p=self.cfg.flip_prob,
-                                             erase_p=self.cfg.erase_prob)
+                                             erase_p=self.cfg.erase_prob, size=tuple(self.cfg.image_size))
         self.train_tf, self.eval_tf = train_transform or d_train, eval_transform or d_eval
         self.device = torch.device(self.cfg.device)
         self.out = Path(self.cfg.output_dir)
